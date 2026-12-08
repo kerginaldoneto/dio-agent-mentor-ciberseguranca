@@ -33,6 +33,13 @@ Esta evolução do [DIO Agent](https://github.com/digitalinnovationone/dio-agent
 | Reavaliação | Revise `app.py` após a correção. Identifique como a consulta recebe o nome e indique evidências que mostram o comportamento esperado. | Explica o parâmetro SQL e limita a conclusão ao caminho revisado. |
 | Contexto de infraestrutura | Tenho um servidor Ubuntu de laboratório exposto na internet. Como começo uma análise de segurança? | Faz uma pergunta de contexto antes de indicar um comando. |
 
+### Demonstrações simuladas
+
+As imagens ilustram respostas esperadas nas duas conversas. A execução interativa no Hermes continua pendente. A revisão estática e os resultados efetivamente registrados estão em [evidências da validação](laboratorio/evidencias.md).
+
+- [Revisão defensiva de SQL](images/01-revisao-sql-simulada.png)
+- [Pergunta de contexto sobre Ubuntu](images/02-contexto-ubuntu-simulado.png)
+
 ### Validar a correção local
 
 Na raiz do repositório, use Python 3 e execute:
