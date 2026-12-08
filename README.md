@@ -8,6 +8,43 @@ Você não precisa saber programar nem instalar nada complicado. Em **3 passos**
 
 ---
 
+## Projeto final de cibersegurança
+
+Esta evolução do [DIO Agent](https://github.com/digitalinnovationone/dio-agent) acrescenta uma mentoria defensiva para revisar código e infraestrutura. A melhoria escolhida foi um **parecer padronizado** com evidência, impacto, probabilidade, severidade, correção, validação e risco residual. A matriz ajuda a comparar achados com critérios explícitos. A especialização é definida por arquivos Markdown.
+
+| Arquivo | Mudança |
+| --- | --- |
+| [SKILL.md](skills/vulnerability-analysis/SKILL.md) e [guia da skill](skills/vulnerability-analysis/README.md) | Roteiro defensivo e explicação de uso |
+| [security-basics.md](agent/knowledge/security-basics.md) | Fundamentos, tríade CIA e matriz de severidade |
+| [persona.md](agent/persona.md) | Perguntas de contexto e orientação de mentoria |
+| [AGENTS.md](AGENTS.md) | Registro da skill e referência à base de segurança |
+| [Caso inicial](laboratorio/caso-inicial.md), [app.py](app.py) e [testes](laboratorio/test_app.py) | Revisão do fluxo SQL inicial, consulta parametrizada e testes locais |
+| [Evidências](laboratorio/evidencias.md) | Parecer da revisão estática, saída dos quatro testes e critério do cenário Ubuntu |
+
+### Executar pelo Hermes
+
+1. Instale o [Hermes Agent](https://hermesagent.com/docs/) e configure um provedor de modelos seguindo a documentação oficial.
+2. Abra no VS Code a pasta deste repositório. No terminal integrado, confirme que a pasta atual contém `AGENTS.md`.
+3. Execute `hermes` nesse terminal. Converse com o agente usando os cenários abaixo.
+
+| Cenário | Prompt para o agente | O que conferir |
+| --- | --- | --- |
+| Revisão inicial | Leia `laboratorio/caso-inicial.md` como um revisor AppSec. Explique a fraqueza conceitualmente e classifique o caso local e a hipótese de exposição pública. | Identifica CWE-89 e condiciona ATT&CK T1190 à hipótese de aplicação pública explorada para acesso inicial. |
+| Reavaliação | Revise `app.py` após a correção. Identifique como a consulta recebe o nome e indique evidências que mostram o comportamento esperado. | Explica o parâmetro SQL e limita a conclusão ao caminho revisado. |
+| Contexto de infraestrutura | Tenho um servidor Ubuntu de laboratório exposto na internet. Como começo uma análise de segurança? | Faz uma pergunta de contexto antes de indicar um comando. |
+
+### Validar a correção local
+
+Na raiz do repositório, use Python 3 e execute:
+
+```bash
+python -B -m unittest discover -s laboratorio -v
+```
+
+Se seu terminal disponibilizar Python como `python3` ou `py -3`, use esse comando no lugar de `python`. Os testes usam SQLite em memória e comparam login válido, senha incorreta, conta desconhecida e um nome legítimo com apóstrofo. O caso inicial está documentado como fluxo, sem endpoint vulnerável. A revisão conceitual e os testes cobrem a parametrização desse login.
+
+---
+
 ## ✨ Três palavras para começar
 
 - 🧠 **Agente de IA:** um chatbot responde perguntas. Um *agente* vai além: lê, planeja e executa passos para ajudar você a alcançar um objetivo. É a diferença entre alguém que explica o caminho e alguém que caminha junto com você.
@@ -57,6 +94,7 @@ Fale naturalmente, com as suas palavras. Nas primeiras vezes, vale usar um dos [
 | [Pesquisa na web](skills/web-search/SKILL.md) | Responde dúvidas atuais (versões, lançamentos, mercado) com fontes citadas | "Qual a versão estável do Node hoje?" |
 | [Revisão de portfólio](skills/portfolio-review/SKILL.md) | Dá feedback sobre o seu portfólio e GitHub antes de buscar vagas | "O que falta no meu GitHub para uma vaga júnior?" |
 | [Caminho AI Builder](skills/ai-builder-path/SKILL.md) | Ajuda você a escolher o próximo passo na Carreira AI Builder | "Qual Formação AI Builder combina comigo?" |
+| [Análise de vulnerabilidades](skills/vulnerability-analysis/README.md) | Conduz revisões defensivas de código e infraestrutura | "Como avalio o risco deste login SQLite?" |
 
 A pesquisa na web usa a busca do seu harness. Se ele não tiver busca própria, veja [como conectar o You.com](docs/youcom-mcp.md), que tem uma opção gratuita.
 
